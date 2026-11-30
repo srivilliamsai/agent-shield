@@ -53,11 +53,10 @@ tool-lambdas/issue-refund/*
 !tool-lambdas/issue-refund/lambda_function.py
 !tool-lambdas/issue-refund/requirements.txt
 
-# Local presentation and hackathon artifacts
+# Local presentation and deployment artifacts
 /presentation/
 demo/
-/hackathon/.build/
-/hackathon/submission-draft.md
+/.local-artifacts/
 .aws-sam/
 
 # Private AWS review artifacts

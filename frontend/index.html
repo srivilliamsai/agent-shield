@@ -1,124 +1,333 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AnyCompany Robotics - AI Customer Service</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, sans-serif; background: #1a1a2e; color: #eee; min-height: 100vh; display: flex; flex-direction: column; }
-  .header { padding: 1rem; background: #16213e; display: flex; justify-content: space-between; align-items: center; }
-  .header h1 { font-size: 1.2rem; }
-  .btn { padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9rem; }
-  .btn-primary { background: #6c63ff; color: white; }
-  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .container { flex: 1; display: flex; flex-direction: column; max-width: 900px; margin: 0 auto; width: 100%; padding: 1rem; }
-  .messages { flex: 1; overflow-y: auto; padding: 1rem 0; }
-  .message { margin-bottom: 1rem; padding: 0.75rem 1rem; border-radius: 8px; max-width: 80%; white-space: pre-wrap; line-height: 1.5; }
-  .message.user { background: #0f3460; margin-left: auto; }
-  .message.assistant { background: #16213e; border: 1px solid #333; }
-  .message.system { background: transparent; border: 1px dashed #333; color: #888; text-align: center; max-width: 100%; font-size: 0.85rem; }
-  .message.typing { background: #16213e; border: 1px solid #333; max-width: 80px; }
-  .message.typing::after { content: ''; display: inline-block; animation: dots 1.5s infinite; }
-  @keyframes dots { 0%{content:'.'} 33%{content:'..'} 66%{content:'...'} }
-  .input-area { display: flex; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid #333; }
-  .input-area input { flex: 1; padding: 0.75rem; border: 1px solid #333; border-radius: 4px; background: #16213e; color: #eee; font-size: 1rem; }
-  .input-area input:focus { outline: none; border-color: #6c63ff; }
-  .login-container { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
-  .login-container p { color: #888; }
-  .status { font-size: 0.8rem; color: #aaa; margin-right: 0.5rem; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Agent Shield | AI Customer Support</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div class="header">
-    <h1>AnyCompany Robotics - AI Customer Service</h1>
-    <div style="display:flex;align-items:center;">
-      <span id="userInfo" class="status"></span>
-      <button id="authBtn" class="btn btn-primary" onclick="handleAuth()">Login</button>
+<body id="top">
+  <a class="skip-link" href="#support">Skip to support</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top" aria-label="Agent Shield, back to top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Agent Shield
+      </a>
+      <div class="topbar-actions">
+        <a id="topicsLink" class="topbar-link" href="#support-topics">Support topics</a>
+        <span id="userInfo" class="account-name" hidden></span>
+        <button id="authBtn" class="button button-outline" type="button">Sign in</button>
+      </div>
     </div>
-  </div>
-  <div id="loginView" class="login-container">
-    <h2>Welcome</h2>
-    <p>Sign in to chat with the customer service agent</p>
-    <button class="btn btn-primary" onclick="handleAuth()">Sign in with Cognito</button>
-  </div>
-  <div id="chatView" class="container" style="display:none;">
-    <div id="messages" class="messages"></div>
-    <div class="input-area">
-      <input type="text" id="messageInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendMessage()">
-      <button id="sendBtn" class="btn btn-primary" onclick="sendMessage()">Send</button>
+  </header>
+
+  <main id="support" tabindex="-1">
+    <div id="loginView">
+      <section class="shell hero" aria-labelledby="welcome-title">
+        <div class="hero-copy">
+          <p class="eyebrow">AI customer service</p>
+          <h1 id="welcome-title">Protected support.</h1>
+          <p class="hero-description">Track orders, start returns, or check your warranty. Agent Shield verifies order ownership before creating a return label.</p>
+          <div class="hero-actions">
+            <button id="welcomeSignIn" class="button button-primary" type="button">
+              Sign in to chat <span class="arrow arrow-right" aria-hidden="true"></span>
+            </button>
+            <a class="text-link" href="#support-topics">
+              Explore support <span class="arrow arrow-down" aria-hidden="true"></span>
+            </a>
+          </div>
+          <p id="authStatus" class="auth-status" role="status"></p>
+        </div>
+        <img class="hero-image" src="assets/shield-chat.webp" width="1448" height="1086"
+             alt="Blue shield with a checkmark and a chat bubble" fetchpriority="high">
+      </section>
+
+      <section id="support-topics" class="topics" aria-labelledby="topics-title">
+        <div class="shell">
+          <h2 id="topics-title">What can we help with?</h2>
+          <div class="topic-grid">
+            <article class="topic">
+              <span class="topic-icon icon-package" aria-hidden="true"></span>
+              <h3>Orders</h3>
+              <p>Find an order or check its delivery status.</p>
+            </article>
+            <article class="topic">
+              <span class="topic-icon icon-return" aria-hidden="true"></span>
+              <h3>Returns and refunds</h3>
+              <p>Check eligibility and get a return label.</p>
+            </article>
+            <article class="topic">
+              <span class="topic-icon icon-warranty" aria-hidden="true"></span>
+              <h3>Warranty</h3>
+              <p>See whether your product is still covered.</p>
+            </article>
+          </div>
+        </div>
+      </section>
     </div>
-  </div>
+
+    <section id="chatView" class="workspace" aria-labelledby="chat-title" hidden>
+      <div class="shell workspace-grid">
+        <div class="workspace-intro">
+          <p class="eyebrow">AnyCompany Robotics</p>
+          <h1 id="chat-title">Support chat.</h1>
+          <p class="workspace-description">Get help with your orders, returns, and warranty.</p>
+          <div class="quick-requests" role="group" aria-labelledby="requests-title">
+            <h2 id="requests-title">Popular requests</h2>
+            <button class="request" type="button" data-prompt="I'd like to check the status of my order.">
+              Check an order <span class="arrow arrow-right" aria-hidden="true"></span>
+            </button>
+            <button class="request" type="button" data-prompt="I'd like to start a return.">
+              Start a return <span class="arrow arrow-right" aria-hidden="true"></span>
+            </button>
+            <button class="request" type="button" data-prompt="Is my product still under warranty?">
+              Check warranty <span class="arrow arrow-right" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <section class="chat-panel" aria-labelledby="assistant-title">
+          <header class="chat-header">
+            <span class="chat-icon" aria-hidden="true"></span>
+            <h2 id="assistant-title">Support assistant</h2>
+          </header>
+          <div id="conversation" class="conversation" tabindex="0" role="region" aria-label="Conversation history">
+            <div id="emptyState" class="chat-empty">
+              <h3>How can we help?</h3>
+              <p>Send a message or choose a popular request to get started.</p>
+            </div>
+            <div id="messages" role="log" aria-label="Messages"></div>
+          </div>
+          <p id="chatStatus" class="chat-status" role="status" hidden></p>
+          <form id="composer" class="composer">
+            <label class="visually-hidden" for="messageInput">Message</label>
+            <input id="messageInput" name="message" type="text" placeholder="Message support…" autocomplete="off">
+            <button id="sendBtn" class="button button-primary" type="submit" disabled>
+              Send <span class="arrow arrow-right" aria-hidden="true"></span>
+            </button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
   <script>
     const CONFIG = {
-      cognitoDomain: '<COGNITO_DOMAIN>', // e.g. robot-vacuum-<ACCOUNT_ID>.auth.<REGION>.amazoncognito.com
-      clientId: '<CLIENT_ID>', // from CDK stack output
+      cognitoDomain: '<COGNITO_DOMAIN>', // From the CDK stack output, without https://
+      clientId: '<CLIENT_ID>', // From the CDK stack output
       redirectUri: window.location.origin + '/callback',
-      apiEndpoint: '<API_ENDPOINT>', // from CDK stack output (e.g. https://xxxxx.execute-api.us-east-1.amazonaws.com/prod/chat)
+      apiEndpoint: '<API_ENDPOINT>', // From the CDK stack output, including /chat
     };
+
+    const loginView = document.getElementById('loginView');
+    const chatView = document.getElementById('chatView');
+    const topicsLink = document.getElementById('topicsLink');
+    const authBtn = document.getElementById('authBtn');
+    const welcomeSignIn = document.getElementById('welcomeSignIn');
+    const authStatus = document.getElementById('authStatus');
+    const userInfo = document.getElementById('userInfo');
+    const chatStatus = document.getElementById('chatStatus');
+    const emptyState = document.getElementById('emptyState');
+    const conversation = document.getElementById('conversation');
+    const messages = document.getElementById('messages');
+    const composer = document.getElementById('composer');
+    const messageInput = document.getElementById('messageInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const isConfigured = value => Boolean(value && !value.startsWith('<'));
+    const chatConfigured = isConfigured(CONFIG.apiEndpoint);
     let idToken = null;
-    function parseJwt(t){try{return JSON.parse(atob(t.split('.')[1]));}catch{return null;}}
-    function handleAuth(){
-      if(idToken){idToken=null;sessionStorage.clear();updateUI();return;}
-      window.location.href='https://'+CONFIG.cognitoDomain+'/oauth2/authorize?client_id='+CONFIG.clientId+'&response_type=code&scope=openid+profile&redirect_uri='+encodeURIComponent(CONFIG.redirectUri);
+    let pendingRequest = null;
+
+    function parseJwt(token) {
+      try {
+        const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        const payload = Uint8Array.from(atob(base64), character => character.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(payload));
+      } catch {
+        return null;
+      }
     }
-    async function exchangeCode(code){
-      const r=await fetch('https://'+CONFIG.cognitoDomain+'/oauth2/token',{
-        method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
-        body:new URLSearchParams({grant_type:'authorization_code',client_id:CONFIG.clientId,code:code,redirect_uri:CONFIG.redirectUri}),
+
+    function showAuthStatus(text, isError = false) {
+      authStatus.classList.toggle('is-error', isError);
+      authStatus.textContent = text;
+    }
+
+    function updateComposer() {
+      sendBtn.disabled = !idToken || !chatConfigured || Boolean(pendingRequest) || !messageInput.value.trim();
+    }
+
+    function updateUI() {
+      const signedIn = Boolean(idToken);
+      loginView.hidden = signedIn;
+      chatView.hidden = !signedIn;
+      topicsLink.hidden = signedIn;
+      authBtn.textContent = signedIn ? 'Sign out' : 'Sign in';
+
+      const claims = signedIn ? parseJwt(idToken) : null;
+      const username = claims?.['cognito:username'];
+      const customerId = claims?.['custom:customer_id'];
+      const account = [username, customerId ? `Customer ${customerId}` : ''].filter(Boolean).join(' · ');
+      userInfo.textContent = userInfo.title = account;
+      userInfo.hidden = !account;
+      chatStatus.hidden = chatConfigured || !signedIn;
+      chatStatus.textContent = chatStatus.hidden ? '' : 'Chat is unavailable until an API endpoint is configured.';
+      if (signedIn && !sessionStorage.getItem('sid')) {
+        sessionStorage.setItem('sid', crypto.randomUUID());
+      }
+      updateComposer();
+    }
+
+    function handleAuth() {
+      if (idToken) {
+        pendingRequest?.abort();
+        pendingRequest = idToken = null;
+        sessionStorage.removeItem('idToken');
+        sessionStorage.removeItem('sid');
+        messages.replaceChildren();
+        emptyState.hidden = false;
+        messageInput.value = '';
+        showAuthStatus('');
+        updateUI();
+        return;
+      }
+      if (!isConfigured(CONFIG.cognitoDomain) || !isConfigured(CONFIG.clientId)) {
+        showAuthStatus('Sign-in is unavailable until Amazon Cognito is configured.', true);
+        return;
+      }
+      const params = new URLSearchParams({
+        client_id: CONFIG.clientId,
+        response_type: 'code',
+        scope: 'openid profile',
+        redirect_uri: CONFIG.redirectUri,
       });
-      if(!r.ok){alert('Auth failed: '+r.status);return;}
-      const tokens=await r.json();
-      idToken=tokens.id_token;
-      sessionStorage.setItem('idToken',idToken);
-      window.history.replaceState({},'','/');
-      updateUI();
+      window.location.assign(`https://${CONFIG.cognitoDomain}/oauth2/authorize?${params}`);
     }
-    async function sendMessage(){
-      const input=document.getElementById('messageInput');
-      const text=input.value.trim();
-      if(!text||!idToken)return;
-      input.value='';
-      addMsg(text,'user');
-      const typing=addMsg('','typing');
-      document.getElementById('sendBtn').disabled=true;
-      document.getElementById('messageInput').disabled=true;
-      try{
-        const sessionId=sessionStorage.getItem('sid')||'default';
-        const r=await fetch(CONFIG.apiEndpoint,{
-          method:'POST',
-          headers:{
-            'Content-Type':'application/json',
-            'Authorization':'Bearer '+idToken,
-            'X-Amzn-Bedrock-AgentCore-Runtime-Session-Id':sessionId,
-          },
-          body:JSON.stringify({prompt:text}),
+
+    async function exchangeCode(code) {
+      authBtn.disabled = welcomeSignIn.disabled = true;
+      showAuthStatus('Signing you in…');
+      try {
+        const response = await fetch(`https://${CONFIG.cognitoDomain}/oauth2/token`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+          body: new URLSearchParams({
+            grant_type: 'authorization_code',
+            client_id: CONFIG.clientId,
+            code,
+            redirect_uri: CONFIG.redirectUri,
+          }),
         });
-        typing.remove();
-        if(!r.ok){addMsg('Error '+r.status+': '+await r.text(),'system');return;}
-        const data=await r.json();
-        addMsg(data.response||JSON.stringify(data),'assistant');
-      }catch(e){typing.remove();addMsg('Error: '+e.message,'system');}
-      finally{document.getElementById('sendBtn').disabled=false;document.getElementById('messageInput').disabled=false;}
+        if (!response.ok) throw new Error('Token exchange failed');
+        const tokens = await response.json();
+        if (typeof tokens.id_token !== 'string' || !tokens.id_token) throw new Error('Missing ID token');
+        idToken = tokens.id_token;
+        sessionStorage.setItem('idToken', idToken);
+        showAuthStatus('');
+        updateUI();
+      } catch {
+        showAuthStatus('Sign-in couldn’t be completed. Please try again.', true);
+      } finally {
+        window.history.replaceState({}, '', '/');
+        authBtn.disabled = welcomeSignIn.disabled = false;
+      }
     }
-    function addMsg(text,type){
-      const m=document.getElementById('messages');
-      const d=document.createElement('div');d.className='message '+type;d.textContent=text;
-      m.appendChild(d);m.scrollTop=m.scrollHeight;return d;
+
+    function addMessage(text, kind) {
+      const message = document.createElement('div');
+      message.className = `message ${kind}`;
+      if (kind === 'user' || kind === 'assistant') {
+        const author = document.createElement('span');
+        author.className = 'message-author';
+        author.textContent = kind === 'user' ? 'You' : 'Support assistant';
+        message.append(author);
+      }
+      const body = document.createElement('p');
+      body.textContent = text;
+      message.append(body);
+      messages.append(message);
+      conversation.scrollTop = conversation.scrollHeight;
+      return message;
     }
-    function updateUI(){
-      document.getElementById('loginView').style.display=idToken?'none':'flex';
-      document.getElementById('chatView').style.display=idToken?'flex':'none';
-      document.getElementById('authBtn').textContent=idToken?'Logout':'Login';
-      if(idToken){
-        const c=parseJwt(idToken);
-        document.getElementById('userInfo').textContent=(c?.['cognito:username']||'')+(c?.['custom:customer_id']?' (customer '+c['custom:customer_id']+')':'');
-        if(!sessionStorage.getItem('sid'))sessionStorage.setItem('sid',crypto.randomUUID());
-      }else{document.getElementById('userInfo').textContent='';}
+
+    const chatErrors = {
+      401: 'Your session has expired. Sign out and sign in again to continue.',
+      403: 'You don’t have permission for this request. Check that it relates to your account.',
+      409: 'This chat session is no longer available. Sign out and sign in again to start a new one.',
+      429: 'Support is receiving too many requests. Wait a moment and try again.',
+    };
+
+    async function sendMessage(event) {
+      event.preventDefault();
+      const prompt = messageInput.value.trim();
+      if (sendBtn.disabled || !prompt) return;
+
+      const request = new AbortController();
+      pendingRequest = request;
+      messageInput.value = '';
+      messageInput.focus();
+      updateComposer();
+      emptyState.hidden = true;
+      addMessage(prompt, 'user');
+      const typing = addMessage('Preparing a reply…', 'typing');
+
+      let reply;
+      let kind = 'assistant';
+      try {
+        const response = await fetch(CONFIG.apiEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${idToken}`,
+            'X-Amzn-Bedrock-AgentCore-Runtime-Session-Id': sessionStorage.getItem('sid') || 'default',
+          },
+          body: JSON.stringify({prompt}),
+          signal: request.signal,
+        });
+        if (response.ok) {
+          const data = await response.json();
+          reply = data.response || JSON.stringify(data);
+        } else {
+          kind = 'notice';
+          reply = chatErrors[response.status] || 'Support couldn’t process this request. Please try again.';
+        }
+      } catch {
+        kind = 'notice';
+        reply = 'Support couldn’t load a reply. Check your connection and try again.';
+      }
+      if (pendingRequest !== request) return;
+
+      pendingRequest = null;
+      typing.remove();
+      addMessage(reply, kind);
+      updateComposer();
     }
-    const code=new URLSearchParams(window.location.search).get('code');
-    if(code){exchangeCode(code);}
-    else{idToken=sessionStorage.getItem('idToken');updateUI();}
+
+    authBtn.addEventListener('click', handleAuth);
+    welcomeSignIn.addEventListener('click', handleAuth);
+    composer.addEventListener('submit', sendMessage);
+    messageInput.addEventListener('input', updateComposer);
+    for (const button of document.querySelectorAll('[data-prompt]')) {
+      button.addEventListener('click', () => {
+        messageInput.value = button.dataset.prompt;
+        updateComposer();
+        messageInput.focus();
+      });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    if (code) {
+      exchangeCode(code);
+    } else {
+      idToken = sessionStorage.getItem('idToken');
+      updateUI();
+      if (params.has('error')) {
+        showAuthStatus('Sign-in was interrupted. Please try again.', true);
+        window.history.replaceState({}, '', '/');
+      }
+    }
   </script>
 </body>
 </html>
