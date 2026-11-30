@@ -2,6 +2,8 @@
 
 Agent Shield is an AWS reference implementation for an AI customer-support assistant. Customers can look up orders, check warranty and return eligibility, request a shipping label, and open a case for human follow-up. The reference deployment uses synthetic AnyCompany Robotics orders.
 
+This project extends a customer-support reference implementation with a retry-safe return-label handler, a refreshed support frontend, and an AWS Well-Architected Reliability review.
+
 ## Supported workflows
 
 | Customer request | What Agent Shield does |
@@ -76,17 +78,21 @@ python -m pip install -r agent/requirements.txt -r tool-lambdas/return-label-gen
 python -m pytest -q
 ```
 
-The tests cover sequential and concurrent label requests, recovery after a lost write response, invalid order requests, and the Box launcher's credential and failure paths. Run the additional boundary probes and smoke tests against your deployment before relying on these controls with customer data. [Verification and operations](docs/operations.md)
+The tests cover sequential and concurrent label requests, recovery after a lost write response, invalid order requests, and the Box launcher's credential and failure paths. GitHub Actions runs the Python suite on pull requests and pushes to `main`. Run the additional boundary probes and smoke tests against your deployment before relying on these controls with customer data. [CI workflow](.github/workflows/ci.yml) · [Verification and operations](docs/operations.md)
 
 ## Reliability results
 
-The Reliability review identified duplicate PDF creation when a client retried a label request. The updated handler derives one key from the verified customer and order, then uses a conditional S3 write. The isolated AWS check measured the following results. [Review scope and results](docs/well-architected-review.md#aws-verification)
+The Reliability review identified duplicate PDF creation when a client retried a label request. The updated handler derives one key from the verified customer and order, then uses a conditional S3 write. These recorded results come from direct Lambda invocations using fresh synthetic orders and a versioned S3 bucket in an isolated AWS stack in `us-east-1`. [Review scope and results](docs/well-architected-review.md#aws-verification)
 
 | Test | Distinct label references | New S3 PDF versions |
 | --- | --- | --- |
 | Baseline, 3 sequential requests | 3 | 3 |
 | Updated, 3 sequential requests | 1 | 1 |
 | Updated, 3 concurrent requests | 1 | 1 |
+
+The updated handler returned `403` for a wrong customer and `400` for a mismatched amount. The two rejected calls created zero PDF versions. The JSON captures contain test counts and status codes. [Baseline evidence](hackathon/evidence/aws-before.json) · [Updated evidence](hackathon/evidence/aws-after.json)
+
+The baseline is the archived handler used for the before-fix AWS run. Agent Shield’s first public commit already contains the retry fix. [Reproduce the isolated AWS check](hackathon/README.md)
 
 ## Documentation
 
@@ -108,3 +114,4 @@ The Reliability review identified duplicate PDF creation when a client retried a
 | [`tool-lambdas/`](tool-lambdas/) | Order, warranty, policy, eligibility, case, and label tools. |
 | [`scripts/`](scripts/) | Deployment setup and Linux ARM64 boundary probes. |
 | [`tests/`](tests/) | Local verification of Box setup and return-label behavior. |
+| [`hackathon/`](hackathon/) | Isolated CloudFormation template, Lambda verifier, and sanitized AWS results. |

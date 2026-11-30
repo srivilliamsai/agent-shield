@@ -1,0 +1,11 @@
+# Dependency versions from the original AWS verification bundles.
+boto3==1.43.127
+botocore==1.43.127
+fonttools==4.69.1
+fpdf2==2.9.0
+jmespath==1.1.0
+Pillow==13.0.0
+python-dateutil==2.9.0.post0
+s3transfer==0.19.3
+six==1.17.0
+urllib3==2.8.0

@@ -1,0 +1,9 @@
+{
+  "mode": "before",
+  "region": "us-east-1",
+  "sequential": {
+    "requests": 3,
+    "distinct_references": 3,
+    "new_pdf_versions": 3
+  }
+}

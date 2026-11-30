@@ -57,6 +57,7 @@ tool-lambdas/issue-refund/*
 /presentation/
 demo/
 /.local-artifacts/
+/hackathon/.build/
 .aws-sam/
 
 # Private AWS review artifacts

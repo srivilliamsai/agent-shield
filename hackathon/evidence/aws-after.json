@@ -1,0 +1,19 @@
+{
+  "mode": "after",
+  "region": "us-east-1",
+  "sequential": {
+    "requests": 3,
+    "distinct_references": 1,
+    "new_pdf_versions": 1
+  },
+  "concurrent": {
+    "requests": 3,
+    "distinct_references": 1,
+    "new_pdf_versions": 1
+  },
+  "rejected": {
+    "wrong_customer": 403,
+    "wrong_amount": 400,
+    "new_pdf_versions": 0
+  }
+}

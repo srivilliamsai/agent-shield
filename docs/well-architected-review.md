@@ -12,7 +12,7 @@ The remaining work covers dependency failures, deployment checks, recovery of is
 | --- | --- |
 | Workload | The return-label Lambda, the DynamoDB order lookup, the private versioned S3 label bucket, and the handler's interface to the broader application. |
 | Review mode | AWS Well-Architected Framework Reliability pillar, using the Agent Toolkit for AWS. The full AgentCore chat system and other pillars require separate assessments. |
-| Baseline evidence | Source code, the isolated infrastructure template, and synthetic verification of the baseline handler. |
+| Baseline evidence | The archived pre-fix handler, the isolated infrastructure template, and synthetic verification. |
 | Coverage | 63 of 63 practices across all 13 Reliability capabilities. The review retrieved each AWS practice page and rechecked ten sampled sources. All ten spot checks passed. |
 | Live evidence | Baseline and updated packages invoked in an isolated stack in `us-east-1` using synthetic orders. The verifier recorded results and S3 object versions. |
 
@@ -69,7 +69,7 @@ The updated handler verifies the stored owner and amount, normalizes the order I
 
 ## AWS verification
 
-The baseline and updated packages were deployed to the same isolated stack in `us-east-1`. Each group of valid calls used a fresh synthetic order. The verifier counted the unique returned references and new PDF object versions.
+The baseline and updated packages were deployed to the same isolated stack in `us-east-1`. Each group of valid calls used a fresh synthetic order. The verifier counted the unique returned references and new PDF object versions. [Recorded baseline](../hackathon/evidence/aws-before.json) · [Recorded improvement](../hackathon/evidence/aws-after.json)
 
 | Build | Requests | Distinct references | New S3 PDF versions |
 | --- | --- | ---: | ---: |
