@@ -104,14 +104,99 @@ The baseline is the archived handler used for the before-fix AWS run. Agent Shie
 | [Operations](docs/operations.md) | Local and deployed checks, logs, troubleshooting, and rollout. |
 | [Well-Architected Review](docs/well-architected-review.md) | The Reliability review of the return-label workflow, AWS verification results, and remaining work. |
 
+## License
+
+Agent Shield’s original contributions are available under the MIT License. Inherited material and third-party dependencies remain subject to their applicable terms. [MIT license](LICENSE)
+
 ## Repository layout
 
-| Path | Role |
-| --- | --- |
-| [`frontend/`](frontend/) | Sign-in page, support chat, and development server. |
-| [`agent/`](agent/) | Strands agent, trusted Runtime entrypoint, Box worker and egress policy, and response steering. |
-| [`cdk/`](cdk/) | AWS infrastructure and the backend-for-frontend and Gateway handlers. |
-| [`tool-lambdas/`](tool-lambdas/) | Order, warranty, policy, eligibility, case, and label tools. |
-| [`scripts/`](scripts/) | Deployment setup and Linux ARM64 boundary probes. |
-| [`tests/`](tests/) | Local verification of Box setup and return-label behavior. |
-| [`hackathon/`](hackathon/) | Isolated CloudFormation template, Lambda verifier, and sanitized AWS results. |
+```text
+agent-shield/
+├── LICENSE
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── .gitignore
+├── README.md
+├── agent/
+│   ├── README.md
+│   ├── agent.py
+│   ├── basic_agent.py
+│   ├── box_policy.dw
+│   ├── boxed_worker.py
+│   ├── requirements.txt
+│   ├── runtime_app.py
+│   ├── steering.py
+│   └── steering_deterministic.py
+├── cdk/
+│   ├── README.md
+│   ├── app.py
+│   ├── cdk.json
+│   ├── lambdas/
+│   │   ├── bff/
+│   │   │   ├── handler.py
+│   │   │   └── requirements.txt
+│   │   ├── gateway_custom_resource/
+│   │   │   ├── handler.py
+│   │   │   ├── policy_attach.py
+│   │   │   └── requirements.txt
+│   │   ├── gateway_interceptor/
+│   │   │   └── handler.py
+│   │   └── policy_engine_attach/
+│   │       └── handler.py
+│   ├── requirements.txt
+│   ├── scripts/
+│   │   └── create_zip.py
+│   └── stacks/
+│       ├── __init__.py
+│       └── main_stack.py
+├── docs/
+│   ├── architecture.md
+│   ├── deployment.md
+│   ├── operations.md
+│   ├── system-design.md
+│   └── well-architected-review.md
+├── frontend/
+│   ├── assets/
+│   │   └── shield-chat.webp
+│   ├── index.html
+│   ├── server.py
+│   └── styles.css
+├── hackathon/
+│   ├── README.md
+│   ├── constraints.txt
+│   ├── evidence/
+│   │   ├── aws-after.json
+│   │   └── aws-before.json
+│   ├── package.sh
+│   ├── revisions.tsv
+│   ├── template.yaml
+│   └── verify.py
+├── scripts/
+│   ├── README.md
+│   ├── install-lambda-deps.sh
+│   ├── post-deploy-setup.sh
+│   └── test-box-boundaries.py
+├── tests/
+│   ├── README.md
+│   ├── test_box_runtime.py
+│   └── test_return_labels.py
+└── tool-lambdas/
+    ├── README.md
+    ├── check-return-eligibility/
+    │   └── lambda_function.py
+    ├── company-policy-lookup/
+    │   └── lambda_function.py
+    ├── create-case/
+    │   └── lambda_function.py
+    ├── issue-refund/
+    │   ├── lambda_function.py
+    │   └── requirements.txt
+    ├── order-lookup/
+    │   └── lambda_function.py
+    ├── return-label-generator/
+    │   ├── lambda_function.py
+    │   └── requirements.txt
+    └── warranty-lookup/
+        └── lambda_function.py
+```
