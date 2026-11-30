@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+*.dist-info/
+.pytest_cache/
+.hypothesis/
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment
+.env
+.env.local
+.env.*
+!.env.example
+!.env.*.example
+.aws/
+*.pem
+*.key
+
+# CDK
+cdk/cdk.out/
+cdk.context.json
+cdk-outputs*.json
+
+# AgentCore CLI
+agent/.bedrock_agentcore/
+agent/.bedrock_agentcore.yaml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Generated diagrams
+generated-diagrams/
+
+# Vendored Lambda dependencies (installed via scripts/install-lambda-deps.sh)
+cdk/lambdas/gateway_custom_resource/*
+!cdk/lambdas/gateway_custom_resource/handler.py
+!cdk/lambdas/gateway_custom_resource/policy_attach.py
+!cdk/lambdas/gateway_custom_resource/requirements.txt
+tool-lambdas/return-label-generator/*
+!tool-lambdas/return-label-generator/lambda_function.py
+!tool-lambdas/return-label-generator/requirements.txt
+tool-lambdas/issue-refund/*
+!tool-lambdas/issue-refund/lambda_function.py
+!tool-lambdas/issue-refund/requirements.txt
+
+# Local presentation and hackathon artifacts
+/presentation/
+demo/
+/hackathon/.build/
+/hackathon/submission-draft.md
+.aws-sam/
+
+# Private AWS review artifacts
+/.wa-review-run*
+/.wa-review-scratch-*/
+/aws-well-architected-review-report.md*
+/aws-well-architected-review-ledger*/
+
+# Blog drafts
+blog/

@@ -1,0 +1,64 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Agent Shield return-label workflow for the AWS Builder Center demo
+
+Resources:
+  Orders:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: orderId
+          AttributeType: N
+      KeySchema:
+        - AttributeName: orderId
+          KeyType: HASH
+
+  ReturnLabels:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireDemoLabels
+            Status: Enabled
+            Prefix: return-labels/
+            ExpirationInDays: 30
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 30
+
+  ReturnLabelFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .build/return-label.zip
+      Handler: lambda_function.lambda_handler
+      Runtime: python3.12
+      Architectures: [x86_64]
+      MemorySize: 128
+      Timeout: 15
+      Environment:
+        Variables:
+          ORDERS_TABLE_NAME: !Ref Orders
+          BUCKET_NAME: !Ref ReturnLabels
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt Orders.Arn
+            - Effect: Allow
+              Action: s3:PutObject
+              Resource: !Sub '${ReturnLabels.Arn}/return-labels/*'
+
+Outputs:
+  FunctionName:
+    Value: !Ref ReturnLabelFunction
+  OrdersTable:
+    Value: !Ref Orders
+  LabelBucket:
+    Value: !Ref ReturnLabels
