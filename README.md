@@ -104,10 +104,6 @@ The baseline is the archived handler used for the before-fix AWS run. Agent Shie
 | [Operations](docs/operations.md) | Local and deployed checks, logs, troubleshooting, and rollout. |
 | [Well-Architected Review](docs/well-architected-review.md) | The Reliability review of the return-label workflow, AWS verification results, and remaining work. |
 
-## License
-
-Agent Shield’s original contributions are available under the MIT License. Inherited material and third-party dependencies remain subject to their applicable terms. [MIT license](LICENSE)
-
 ## Repository layout
 
 ```text
@@ -200,3 +196,7 @@ agent-shield/
     └── warranty-lookup/
         └── lambda_function.py
 ```
+
+## License
+
+Agent Shield’s original contributions are available under the MIT License. Inherited material and third-party dependencies remain subject to their applicable terms. [MIT license](LICENSE)
